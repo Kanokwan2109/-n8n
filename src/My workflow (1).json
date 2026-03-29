@@ -1,0 +1,136 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "get-products",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "707bfc47-764d-4a8e-a983-77633b057425",
+      "name": "Webhook",
+      "webhookId": "295aa538-ff6c-41d6-b39c-14d8a03465bd"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "60c51a21-fc18-493c-a6ae-4a48ac287c53",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wZ8AugN4xiqnIhMenSywQ9f1-c9TB1ptgsuAWnRtOtg",
+          "mode": "list",
+          "cachedResultName": "products_67710955",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wZ8AugN4xiqnIhMenSywQ9f1-c9TB1ptgsuAWnRtOtg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "seet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wZ8AugN4xiqnIhMenSywQ9f1-c9TB1ptgsuAWnRtOtg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "32c5fea9-df06-4aab-8266-ab1d573c0972",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WCWzBjFUoZmNQb2z",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseCode": 200,
+          "enableStreaming": true
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "eecbdeef-33b7-44c6-8340-8982f6d770e9",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "23994973-87a6-4583-80e9-e591cfaa333e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cc12da5f35f79fceaa8b6d7e3ee84513c0259ff3ca8ffcbbd1758435aaa47150"
+  },
+  "id": "bNuyhza7wApNLi97",
+  "tags": []
+}
